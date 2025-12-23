@@ -58,18 +58,7 @@ fn rgb_distance(lu_idx: usize, r: u8, g: u8, b: u8) -> i32 {
 
 /* find look up table index for given rgb color */
 fn get_lu_idx(r: u8, g: u8, b: u8) -> usize {
-    let mut idx = 0;
-    let mut best = rgb_distance(0, r, g, b);
-
-    for i in 0..256 {
-        let d = rgb_distance(i, r, g, b);
-        if d < best {
-            best = d;
-            idx = i;
-        }
-    }
-
-    idx
+    (0..=255).min_by_key(|&i| rgb_distance(i, r, g, b)).unwrap()
 }
 
 fn main() {
